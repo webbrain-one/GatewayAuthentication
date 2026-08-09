@@ -1,3 +1,5 @@
+
+
 # .NET Core + Ocelot + IdentityServer4 + Consul 基础架构实现
 #### 先决条件
 * 关于 Ocelot
@@ -194,7 +196,7 @@
                 services.AddAuthentication("Bearer")
                     .AddJwtBearer("Bearer", options =>
                     {
-                        options.Authority = "http://127.0.0.1:8021";
+                        options.Authority = "http://127.0.0.1:38033";
                         options.RequireHttpsMetadata = false;
                         options.Audience = "ServiceA";
                     });
@@ -233,7 +235,7 @@
             {
                 // discover endpoints from metadata
                 var client = new HttpClient();
-                DiscoveryResponse disco = await client.GetDiscoveryDocumentAsync("http://127.0.0.1:8021");
+                DiscoveryResponse disco = await client.GetDiscoveryDocumentAsync("http://127.0.0.1:38033");
                 if (disco.IsError)
                 {
                     return "认证服务器未启动";
